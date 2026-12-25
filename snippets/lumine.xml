@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+
+  <remote  name="lumine"
+           fetch="https://github.com/LumineDroid"
+           revision="refs/heads/celosia" />
+
+  <remote  name="lumine-devices"
+           fetch="https://github.com/LumineDroid-Devices"
+           revision="refs/heads/celosia" />
+
+  <!-- root -->
+  <remove-project name="LineageOS/android" />
+  <project path="manifest" name="platform_manifest" remote="lumine" />
+
+  <!-- bootable -->
+  <remove-project name="LineageOS/android_bootable_recovery" />
+  <project path="bootable/recovery" name="platform_bootable_recovery" groups="pdk" remote="lumine"/>
+
+  <!-- build -->
+  <remove-project name="LineageOS/android_build" />
+  <project path="build/make" name="platform_build" groups="pdk,sysui-studio" remote="lumine" >
+    <linkfile src="CleanSpec.mk" dest="build/CleanSpec.mk" />
+    <linkfile src="buildspec.mk.default" dest="build/buildspec.mk.default" />
+    <linkfile src="core" dest="build/core" />
+    <linkfile src="envsetup.sh" dest="build/envsetup.sh" />
+    <linkfile src="target" dest="build/target" />
+    <linkfile src="tools" dest="build/tools" />
+  </project>
+  <remove-project name="LineageOS/android_build_soong" />
+  <project path="build/soong" name="platform_build_soong" groups="pdk,tradefed,sysui-studio" remote="lumine" />
+
+  <!-- device -->
+  <remove-project name="LineageOS/android_device_lineage_sepolicy" />
+  <project path="device/lineage/sepolicy" name="platform_device_lineage_sepolicy" remote="lumine" />
+
+  <!-- frameworks -->
+  <remove-project name="LineageOS/android_frameworks_av" />
+  <project path="frameworks/av" name="platform_frameworks_av" groups="pdk,sysui-studio" remote="lumine" />
+  <remove-project name="LineageOS/android_frameworks_base" />
+  <project path="frameworks/base" name="platform_frameworks_base" groups="pdk-cw-fs,pdk-fs" remote="lumine" />
+  <remove-project name="LineageOS/android_frameworks_native" />
+  <project path="frameworks/native" name="platform_frameworks_native" groups="pdk" remote="lumine" />
+
+  <!-- packages -->
+  <remove-project name="LineageOS/android_packages_apps_Launcher3" />
+  <project path="packages/apps/Launcher3" name="platform_packages_apps_Launcher3" groups="pdk-fs,sysui-studio,pdk-cw-tvc" remote="lumine" />
+  <remove-project name="LineageOS/android_packages_apps_LineageParts" />
+  <project path="packages/apps/LineageParts" name="platform_packages_apps_LumineParts" remote="lumine" />
+  <project path="packages/apps/LumineSettings" name="platform_packages_apps_LumineSettings" remote="lumine" />
+  <remove-project name="LineageOS/android_packages_apps_Settings" />
+  <project path="packages/apps/Settings" name="platform_packages_apps_Settings" groups="pdk-fs" remote="lumine" />
+  <remove-project name="LineageOS/android_packages_apps_Updater" />
+  <project path="packages/apps/Updater" name="platform_packages_apps_Updater" remote="lumine"/>
+
+  <!-- sdk -->
+  <remove-project name="LineageOS/android_lineage-sdk" />
+  <project path="lineage-sdk" name="platform_lumine-sdk" remote="lumine" />
+
+  <!-- system -->
+  <remove-project name="LineageOS/android_system_core" />
+  <project path="system/core" name="platform_system_core" groups="pdk" remote="lumine" />
+  <remove-project name="LineageOS/android_system_sepolicy" />
+  <project path="system/sepolicy" name="platform_system_sepolicy" groups="pdk" remote="lumine" />
+
+  <!-- vendor -->
+  <remove-project name="LineageOS/android_vendor_lineage" />
+  <project path="vendor/lineage" name="platform_vendor_lumine" remote="lumine"/>
+</manifest>
